@@ -1,0 +1,640 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+
+/* ==============================
+   GLOBAL STYLING
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f5f3ee;
+  color: #292720;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+
+/* ==============================
+   CREATE POST SECTION
+================================= */
+
+.create-post-section {
+  min-height: 100vh;
+  padding: 70px 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f5f3ee;
+}
+
+.create-post-section h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: #292720;
+}
+
+.create-post-section form {
+  width: 100%;
+  max-width: 520px;
+  padding: 40px;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: #fffefa;
+  border: 1px solid #e8e4dc;
+  border-radius: 12px;
+  box-shadow: 0 15px 45px rgba(40, 35, 25, 0.05);
+}
+
+.create-post-section input[type="file"] {
+  width: 100%;
+  padding: 18px;
+  border: 1px dashed #bdb5a7;
+  border-radius: 8px;
+  background: #f8f6f1;
+  color: #706b61;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.create-post-section input[type="text"] {
+  width: 100%;
+  padding: 15px 16px;
+  border: 1px solid #ded9cf;
+  border-radius: 7px;
+  outline: none;
+  background: #fffefa;
+  color: #292720;
+  font-size: 14px;
+  transition: border 0.3s ease;
+}
+
+.create-post-section input[type="text"]:focus {
+  border-color: #8b7657;
+}
+
+.create-post-section input::placeholder {
+  color: #a39c90;
+}
+
+.create-post-section button {
+  padding: 15px;
+  border: 1px solid #292720;
+  border-radius: 7px;
+  background: #292720;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.create-post-section button:hover {
+  background: transparent;
+  color: #292720;
+}
+
+
+/* ==============================
+   FEED SECTION
+================================= */
+
+.feed-section {
+  min-height: 100vh;
+  padding: 65px 6%;
+  background: #f5f3ee;
+}
+
+
+/* ==============================
+   FEED HEADER
+================================= */
+
+.feed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 50px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #dedbd3;
+}
+
+.feed-eyebrow {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #8b7657;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.feed-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 58px;
+  font-weight: 500;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  color: #292720;
+}
+
+.feed-header h1 span {
+  color: #8b7657;
+  font-style: italic;
+}
+
+.feed-header p {
+  margin-top: 15px;
+  color: #858075;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+
+
+/* ==============================
+   HEADER RIGHT SIDE
+================================= */
+
+.feed-header-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.feed-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.feed-count span {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  color: #292720;
+}
+
+.feed-count small {
+  color: #8b7657;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+
+/* ==============================
+   CREATE POST NAVIGATION BUTTON
+================================= */
+
+.create-post-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border: 1px solid #292720;
+  border-radius: 30px;
+  background: #292720;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.create-post-btn span {
+  font-size: 21px;
+  line-height: 14px;
+}
+
+.create-post-btn:hover {
+  background: transparent;
+  color: #292720;
+  transform: translateY(-2px);
+}
+
+
+/* ==============================
+   FEED CONTAINER - MASONRY
+================================= */
+
+.feed-container {
+  width: 100%;
+  columns: 4;
+  column-gap: 25px;
+}
+
+
+/* ==============================
+   POST CARD
+================================= */
+
+.post-card {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 28px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  break-inside: avoid;
+  overflow: hidden;
+  transition: transform 0.35s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-5px);
+}
+
+
+/* ==============================
+   POST IMAGE
+================================= */
+
+.post-image-wrapper {
+  width: 100%;
+  height: auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #e9e5dc;
+}
+
+.post-image-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.6s ease;
+}
+
+.post-card:hover .post-image-wrapper img {
+  transform: scale(1.025);
+}
+
+
+/* ==============================
+   POST NUMBER
+================================= */
+
+.post-number {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: rgba(35, 32, 28, 0.65);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 1px;
+  backdrop-filter: blur(8px);
+}
+
+
+/* ==============================
+   DELETE POST BUTTON
+================================= */
+
+.delete-post-btn {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 10px 16px;
+  border: none;
+  border-radius: 25px;
+
+  background: rgba(35, 32, 28, 0.85);
+  color: #fff;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+
+  transition: all 0.3s ease;
+}
+
+/* Button appears when hovering over post */
+
+.post-card:hover .delete-post-btn {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Delete button hover */
+
+.delete-post-btn:hover {
+  background: #b94035;
+}
+
+.delete-post-btn span {
+  font-size: 14px;
+}
+
+
+/* ==============================
+   POST INFORMATION
+================================= */
+
+.post-info {
+  padding: 15px 2px 5px;
+}
+
+.post-info p {
+  color: #353229;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.post-category {
+  display: inline-block;
+  margin-top: 9px;
+  color: #9b927f;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+
+/* ==============================
+   EMPTY FEED
+================================= */
+
+.empty-feed {
+  width: 100%;
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+.empty-feed > span {
+  margin-bottom: 20px;
+  color: #8b7657;
+  font-size: 45px;
+}
+
+.empty-feed h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: #292720;
+}
+
+.empty-feed p {
+  margin-top: 12px;
+  color: #858075;
+  font-size: 14px;
+}
+
+
+/* ==============================
+   RESPONSIVE - LARGE SCREENS
+================================= */
+
+@media (min-width: 1600px) {
+
+  .feed-container {
+    columns: 5;
+  }
+
+}
+
+
+/* ==============================
+   RESPONSIVE - TABLETS
+================================= */
+
+@media (max-width: 1200px) {
+
+  .feed-section {
+    padding: 40px 4%;
+  }
+
+  .feed-container {
+    columns: 3;
+    column-gap: 20px;
+  }
+
+  .feed-header h1 {
+    font-size: 48px;
+  }
+
+}
+
+
+/* ==============================
+   RESPONSIVE - MOBILE
+================================= */
+
+@media (max-width: 768px) {
+
+  .create-post-section {
+    padding: 40px 22px;
+  }
+
+  .create-post-section h1 {
+    font-size: 38px;
+  }
+
+  .create-post-section form {
+    padding: 25px;
+  }
+
+  .feed-section {
+    padding: 35px 22px;
+  }
+
+  .feed-header {
+    margin-bottom: 35px;
+    align-items: flex-start;
+  }
+
+  .feed-header h1 {
+    font-size: 42px;
+  }
+
+  .feed-header-right {
+    gap: 12px;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .feed-count span {
+    font-size: 28px;
+  }
+
+  .create-post-btn {
+    padding: 11px 15px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .feed-container {
+    columns: 2;
+    column-gap: 15px;
+  }
+
+  .post-card {
+    margin-bottom: 20px;
+  }
+
+  .post-info p {
+    font-size: 15px;
+  }
+
+  /* Mobile devices do not have hover.
+     Keep delete button visible. */
+
+  .delete-post-btn {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+}
+
+
+/* ==============================
+   RESPONSIVE - SMALL PHONES
+================================= */
+
+@media (max-width: 480px) {
+
+  .create-post-section {
+    padding: 30px 16px;
+  }
+
+  .create-post-section h1 {
+    font-size: 34px;
+  }
+
+  .create-post-section form {
+    padding: 20px;
+  }
+
+  .feed-section {
+    padding: 28px 16px;
+  }
+
+  .feed-header {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    gap: 10px;
+  }
+
+  .feed-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .feed-header h1 {
+    font-size: 35px;
+    letter-spacing: -1.5px;
+  }
+
+  .feed-header p {
+    font-size: 12px;
+  }
+
+  .feed-header-right {
+    gap: 10px;
+  }
+
+  .feed-count span {
+    font-size: 24px;
+  }
+
+  .feed-count small {
+    font-size: 8px;
+  }
+
+  .create-post-btn {
+    padding: 9px 12px;
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .feed-container {
+    columns: 2;
+    column-gap: 10px;
+  }
+
+  .post-card {
+    margin-bottom: 15px;
+  }
+
+  .post-image-wrapper {
+    border-radius: 5px;
+  }
+
+  .post-number {
+    top: 7px;
+    left: 7px;
+    padding: 5px 8px;
+    font-size: 8px;
+  }
+
+  .delete-post-btn {
+    top: 7px;
+    right: 7px;
+    padding: 6px 9px;
+    gap: 4px;
+    font-size: 9px;
+  }
+
+  .post-info {
+    padding-top: 9px;
+  }
+
+  .post-info p {
+    font-size: 13px;
+  }
+
+  .post-category {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .empty-feed h2 {
+    font-size: 24px;
+  }
+
+  .empty-feed p {
+    font-size: 12px;
+  }
+
+}
